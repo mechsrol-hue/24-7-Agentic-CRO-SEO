@@ -1,0 +1,6 @@
+name = "autonomous-cro-worker"
+main = "worker.js"
+compatibility_date = "2024-01-15"
+
+[vars]
+BACKEND_URL = "https://your-backend-domain.com"

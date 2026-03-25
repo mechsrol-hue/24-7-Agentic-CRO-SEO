@@ -1,0 +1,41 @@
+{
+  "title": "Autonomous Agent Health",
+  "tags": ["agent", "seo", "cro"],
+  "timezone": "browser",
+  "panels": [
+    {
+      "title": "LLM Tokens Used Today",
+      "type": "stat",
+      "gridPos": {"h": 8, "w": 6, "x": 0, "y": 0},
+      "targets": [{"expr": "llm_tokens_used_today_total", "refId": "A"}],
+      "fieldConfig": {"defaults": {"color": {"mode": "thresholds", "steps": [{"color": "green", "value": null}, {"color": "red", "value": 250000}]}}}
+    },
+    {
+      "title": "Rollbacks Triggered",
+      "type": "stat",
+      "gridPos": {"h": 8, "w": 6, "x": 6, "y": 0},
+      "targets": [{"expr": "rollbacks_triggered_total", "refId": "A"}],
+      "fieldConfig": {"defaults": {"color": {"mode": "thresholds", "steps": [{"color": "green", "value": null}, {"color": "red", "value": 1}]}}}
+    },
+    {
+      "title": "Conversion Rate by Variant",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+      "targets": [{"expr": "cro_conversion_rate", "legendFormat": "{{experiment_id}} - Variant {{variant}}", "refId": "A"}]
+    },
+    {
+      "title": "Agent Cycle Duration (s)",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+      "targets": [{"expr": "rate(agent_cycle_duration_seconds_sum[5m]) / rate(agent_cycle_duration_seconds_count[5m])", "legendFormat": "Avg Duration", "refId": "A"}]
+    },
+    {
+      "title": "SEO Target Position",
+      "type": "timeseries",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+      "targets": [{"expr": "seo_avg_position", "legendFormat": "{{url}}", "refId": "A"}]
+    }
+  ],
+  "schemaVersion": 36,
+  "version": 1
+}

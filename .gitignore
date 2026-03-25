@@ -1,0 +1,6 @@
+.env
+.venv/
+backend/__pycache__/
+backend/core/__pycache__/
+dashboard/node_modules/
+dashboard/dist/
